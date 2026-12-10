@@ -49,30 +49,6 @@ $ kafka-console-consumer --bootstrap-server kafka:19092 \
   --from-beginning
 ```
 
-#### Consume Messages from item-event topic.
-
-```bash
-$ kafka-console-consumer --bootstrap-server kafka-1:19092 \
---topic item-event-topic \
---from-beginning
-```
-
-#### Consume Messages from dead letter topic.
-
-```bash
-$ kafka-console-consumer --bootstrap-server kafka-1:19092 \
---topic item-event-topic.dlt \
---from-beginning
-```
-
-#### Consume Messages from retry topic.
-
-```bash
-$ kafka-console-consumer --bootstrap-server kafka-1:19092 \
---topic item-event-topic.retry \
---from-beginning
-```
-
 ### Producer and Consume the Messages With Key and Value
 
 #### Produce Messages with Key and Value to the topic.
@@ -92,8 +68,13 @@ $ kafka-console-consumer --bootstrap-server kafka:19092 \
   --property "key.separator= : " --property "print.key=true"
 ```
 
-### Consume Messages using Consumer Groups
+#### Example Messages:
+```
+a:apple
+b:bus
+```
 
+#### Start another consumer with consumer group to Consume Messages using Consumer Groups
 ```bash
 $ kafka-console-consumer --bootstrap-server kafka:19092 \
                        --topic test-topic --group console-consumer-41911\
@@ -106,4 +87,3 @@ $ kafka-console-consumer --bootstrap-server kafka:19092 \
 a:abc
 b:bus
 ```
-

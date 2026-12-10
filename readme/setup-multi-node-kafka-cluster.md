@@ -50,30 +50,6 @@ $ kafka-console-consumer --bootstrap-server kafka-1:19092 \
   --from-beginning
 ```
 
-#### Consume Messages from item-event topic.
-
-```bash
-$ kafka-console-consumer --bootstrap-server kafka-1:19092 \
---topic item-event-topic \
---from-beginning
-```
-
-#### Consume Messages from dead letter topic.
-
-```bash
-$ kafka-console-consumer --bootstrap-server kafka-1:19092 \
---topic item-event-topic.dlt \
---from-beginning
-```
-
-#### Consume Messages from retry topic.
-
-```bash
-$ kafka-console-consumer --bootstrap-server kafka-1:19092 \
---topic item-event-topic.retry \
---from-beginning
-```
-
 #### Log files in Multi Kafka Cluster
 
 - Log files will be created for each partition in each of the broker instance of the Kafka cluster.
@@ -97,7 +73,7 @@ $ cd workspace/
 $ docker-compose -f multi-node-kafka-cluster.yml down
 ```
 
-### Setting up min.insync.replica
+#### Setting up min.insync.replica
 
 - Topic - test-topic
 
@@ -106,22 +82,15 @@ $ kafka-configs --bootstrap-server kafka-1:19092 --entity-type topics --entity-n
 --alter --add-config min.insync.replicas=2
 ```
 
-- Topic - library-events
+### Advanced Kafka Commands
 
-```bash
-$ kafka-configs --bootstrap-server localhost:9092 --entity-type topics --entity-name library-events \
---alter --add-config min.insync.replicas=2
-```
-
-## Advanced Kafka Commands
-
-### List the topics in a cluster
+#### List the topics in a cluster
 
 ```bash
 $ kafka-topics --bootstrap-server kafka-1:29092 --list
 ```
 
-### Describe topic
+#### Describe topic
 
 - Command to describe all the Kafka topics.
 
@@ -136,14 +105,14 @@ $ kafka-topics --bootstrap-server kafka-1:19092 --describe \
 --topic test-topic
 ```
 
-### Alter topic Partitions
+#### Alter topic Partitions
 
 ```bash
 $ kafka-topics --bootstrap-server kafka-1:19092 \
 --alter --topic test-topic --partitions 40
 ```
 
-### How to view consumer groups
+#### How to view consumer groups
 
 ```bash
 $ kafka-consumer-groups --bootstrap-server kafka-1:19092 --list
@@ -156,7 +125,7 @@ $ kafka-consumer-groups --bootstrap-server kafka-1:19092 \
 --describe --group <console-consumer-name>
 ```
 
-## Log file and related config
+### Log file and related config
 
 - Log into the container.
 
@@ -165,18 +134,16 @@ $ docker exec -it kafka-1 bash
 ```
 
 - The config file is present in the below path.
-
 ```
 /etc/kafka/server.properties
 ```
 
 - The log file is present in the below path.
-
 ```
 /var/lib/kafka/data/
 ```
 
-### How to view the commit log?
+#### How to view the commit log?
 
 ```bash
 $ kafka-run-class kafka.tools.DumpLogSegments \

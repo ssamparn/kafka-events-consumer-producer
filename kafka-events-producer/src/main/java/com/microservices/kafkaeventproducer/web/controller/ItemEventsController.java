@@ -23,7 +23,7 @@ public class ItemEventsController {
     private final ItemEventsService itemEventsService;
 
     @PostMapping("/item-event")
-    public ResponseEntity<?> newItemEvent(@RequestBody @Valid ItemEvent itemEvent) {
+    public ResponseEntity<?> addItem(@RequestBody @Valid ItemEvent itemEvent) {
         log.info("itemEvent to create: {}", itemEvent);
 
         if (ItemEventType.CREATE != itemEvent.itemEventType()) {
@@ -36,11 +36,11 @@ public class ItemEventsController {
     }
 
     @PutMapping("/item-event")
-    public ResponseEntity<?> updateItemEvent(@RequestBody @Valid ItemEvent itemEvent) {
+    public ResponseEntity<?> updateItem(@RequestBody @Valid ItemEvent itemEvent) {
 
         log.info("itemEvent to update: {}", itemEvent);
 
-        ResponseEntity<String> BAD_REQUEST = validateItemEvent(itemEvent);
+        ResponseEntity<String> BAD_REQUEST = validateItem(itemEvent);
         if (BAD_REQUEST != null) {
             return BAD_REQUEST;
         }
@@ -50,7 +50,7 @@ public class ItemEventsController {
         return new ResponseEntity<>(updatedItem, HttpStatus.OK);
     }
 
-    private static ResponseEntity<String> validateItemEvent(ItemEvent itemEvent) {
+    private static ResponseEntity<String> validateItem(ItemEvent itemEvent) {
         if (itemEvent.eventId() == null) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Please pass the itemEventId");
         }

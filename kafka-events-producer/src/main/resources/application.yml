@@ -1,5 +1,8 @@
 server:
   port: 8080
+item-events:
+  producer:
+    sync-send-timeout-ms: 30000
 spring:
   profiles:
     active: local
@@ -13,3 +16,6 @@ spring:
       bootstrap-servers: localhost:9092,localhost:9093,localhost:9094
     template:
       default-topic: item-event-topic
+  docker:
+    compose:
+      enabled: false

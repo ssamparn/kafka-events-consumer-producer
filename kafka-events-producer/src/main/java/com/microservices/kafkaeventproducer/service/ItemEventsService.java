@@ -13,16 +13,22 @@ public class ItemEventsService {
 
     private final ItemEventsProducer eventsProducer;
 
+    /**
+     * Assigns an event ID and returns the published record's value after a successful send.
+     */
     public ItemEvent createNewItem(ItemEvent itemEvent) {
         itemEvent = itemEvent.withEventId(UUID.randomUUID());
-        this.eventsProducer.sendItemEvent(itemEvent);
-
-        return itemEvent;
+        return eventsProducer.sendItemEventSync(itemEvent)
+                .getProducerRecord()
+                .value();
     }
 
+    /**
+     * Returns the published record's value after a successful send.
+     */
     public ItemEvent updateItem(ItemEvent itemEvent) {
-        this.eventsProducer.sendItemEvent(itemEvent);
-
-        return itemEvent;
+        return eventsProducer.sendItemEventSync(itemEvent)
+                .getProducerRecord()
+                .value();
     }
 }

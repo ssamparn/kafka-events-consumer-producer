@@ -1,11 +1,13 @@
+spring:
+  profiles:
+    active: local
 server:
   port: 8080
 item-events:
   producer:
     sync-send-timeout-ms: 30000
-spring:
-  profiles:
-    active: local
+    readiness-timeout-ms: 5000
+
 ---
 spring:
   config:
@@ -14,8 +16,40 @@ spring:
   kafka:
     producer:
       bootstrap-servers: localhost:9092,localhost:9093,localhost:9094
+      properties:
+        retry.backoff.ms: 1000
+        max.block.ms: 30000
+        max.in.flight.requests.per.connection: 5
     template:
       default-topic: item-event-topic
   docker:
     compose:
-      enabled: false
+      enabled: true
+
+management:
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+  endpoint:
+    health:
+      probes:
+        enabled: true # enables /actuator/health/liveness and /actuator/health/readiness
+      group:
+        readiness:
+          show-details: always
+          include:
+            - readinessState
+            - kafkaReadiness
+        liveness:
+          show-details: always
+          include:
+            - livenessState # liveness fails when Kafka is unreachable (e.g. due to network issues or broker downtime)
+      show-details: always

@@ -7,6 +7,10 @@ spring:
     default: 'item-event-topic'
     retry: 'item-event-topic.retry'
     dlt: 'item-event-topic.dlt'
+item-events:
+  consumer:
+    readiness-timeout-ms: 5000
+
 ---
 spring:
   config:
@@ -19,7 +23,10 @@ spring:
       value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
       group-id: item-events-listener-group
     template:
-      default-topic: item-event-topic
+      default-topic: 'item-event-topic'
+  docker:
+    compose:
+      enabled: false
   datasource:
     url: jdbc:h2:mem:testdb;DB_CLOSE_ON_EXIT=FALSE
     driver-class-name: org.h2.Driver
@@ -34,3 +41,31 @@ spring:
     console:
       enabled: true
       path: /h2-console
+
+management:
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+  endpoint:
+    health:
+      probes:
+        enabled: true # enables /actuator/health/liveness and /actuator/health/readiness
+      group:
+        readiness:
+          show-details: always
+          include:
+            - readinessState
+            - kafkaReadiness
+        liveness:
+          show-details: always
+          include:
+            - livenessState # liveness fails when Kafka is unreachable (e.g. due to network issues or broker downtime)
+      show-details: always

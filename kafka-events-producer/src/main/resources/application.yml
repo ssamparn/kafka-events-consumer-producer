@@ -1,8 +1,8 @@
+server:
+  port: 8080
 spring:
   profiles:
     active: local
-server:
-  port: 8080
 item-events:
   producer:
     sync-send-timeout-ms: 30000
@@ -21,10 +21,10 @@ spring:
         max.block.ms: 30000
         max.in.flight.requests.per.connection: 5
     template:
-      default-topic: item-event-topic
+      default-topic: 'item-event-topic'
   docker:
     compose:
-      enabled: true
+      enabled: false
 
 management:
   health:

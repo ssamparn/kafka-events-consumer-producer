@@ -89,7 +89,7 @@ public class ItemEventsService {
 
         Optional<ItemEventEntity> itemEventEntityOptional = itemEventsRepository.findById(itemEvent.getEventId());
         if (itemEventEntityOptional.isEmpty()) {
-            throw new IllegalArgumentException("Invalid item event");
+            throw new IllegalArgumentException("Invalid item event"); // thrown if the event id is missing or not found in the database. This exception is not recoverable and will be sent to the dead letter topic.
         }
         log.info("Validation is successful for the item event: {}, ", itemEventEntityOptional.get());
         return itemEventEntityOptional;
